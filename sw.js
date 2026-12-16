@@ -1,4 +1,4 @@
-const CACHE='prodivi-stacionari-slauga-shell-v1';
+const CACHE='prodivi-stacionari-slauga-shell-v2';
 const ASSETS=['./','./index.html','./style.css?v=20261215-1','./app.js?v=20261215-1','./v2.js?v=20261215-1','./presales.js','./care-modules.js?v=20261215-1','./individual-plans.js?v=20261215-1','./workflow-fixes.js?v=20261215-1','./icon.svg','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('prodivi-stacionari-slauga-shell')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
