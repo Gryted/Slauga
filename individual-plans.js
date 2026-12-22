@@ -171,7 +171,7 @@ function generate(p){
  if(!/^\d{4}-\d{2}$/.test(month))throw Error('Pasirinkite mėnesį.');
  if(p.type==='hospital'||p.type==='carehome'){
  const h=db.careHospital||(db.careHospital={rooms:[],stays:[],plans:[],meds:[],entries:[],actions:[],catalog:[]});
- if(!h.stays.some(s=>s.clientId===p.clientId&&!s.end))throw Error('Pirmiausia priskirkite klientą palatai.');
+ if(!h.stays.some(s=>s.clientId===p.clientId&&!s.end))throw Error('Pirmiausia priskirkite klientą kambariui.');
  let n=0;for(const l of p.lines){if(l.activity)continue;if(h.plans.some(x=>x.individualPlanId===p.id&&x.individualLineId===l.id))continue;h.plans.push({id:uid(),clientId:p.clientId,name:l.procedure||S(l.serviceId)?.name,time:l.time,employeeId:l.employeeId,days:l.days,from:p.from,to:p.review,minutes:l.minutes,individualPlanId:p.id,individualLineId:l.id});n++}save();toast('Pridėta priežiūros užduočių: '+n+'');return;
  }
  const pending=[],skipped=[];const c=C(p.clientId);
